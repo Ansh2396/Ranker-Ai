@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Intelligence Platform - Candidate Ranking Dossier</title>
+    <!-- Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Pro Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-root">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="brand-info">
+                    <span class="brand-title">Ranker AI</span>
+                    <span class="brand-tag">Talent Intelligence</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">Recruiting</div>
+                <a href="#" class="sidebar-link active"><i class="fa-solid fa-user-check"></i> Candidate Dossier</a>
+                <div class="nav-section" style="margin-top: 1.5rem;">Downloads</div>
+                <a href="ranked_candidates.csv" download class="sidebar-link"><i class="fa-solid fa-file-csv"></i> Ranked Candidates</a>
+                <a href="top_10_candidates.csv" download class="sidebar-link"><i class="fa-solid fa-file-csv"></i> Top 10 Candidates</a>
+                <a href="scoring_breakdown.csv" download class="sidebar-link"><i class="fa-solid fa-file-csv"></i> Scoring Breakdown</a>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="workspace">
+            <!-- Header Bar -->
+            <header class="workspace-header">
+                <div class="breadcrumb">
+                    <span>Campaigns</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span class="current">Senior AI Engineer — Founding Team</span>
+                </div>
+                
+                <!-- Quick Overview Statistics -->
+                <div class="quick-stats">
+                    <div class="stat-item">
+                        <span class="lbl">Candidates</span>
+                        <span class="val" id="val-scanned">100,000</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="lbl">Top Score</span>
+                        <span class="val" id="val-top-score">73.98%</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item danger">
+                        <span class="lbl">Disqualified Traps</span>
+                        <span class="val" id="val-traps">--</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dual-Pane Dossier Layout -->
+            <div class="dossier-layout">
+                <!-- Master Candidate List (Left) -->
+                <section class="master-list-pane">
+                    <div class="search-filter-block">
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="cand-search" placeholder="Filter by candidate name, title, or skills...">
+                        </div>
+                        <div class="filters-grid">
+                            <div class="select-wrapper">
+                                <select id="filter-loc">
+                                    <option value="all">All Locations</option>
+                                    <option value="preferred">Noida / Pune Preferred</option>
+                                    <option value="relocate">Relocation Approved</option>
+                                </select>
+                            </div>
+                            <div class="select-wrapper">
+                                <select id="filter-scr">
+                                    <option value="all">All Match Levels</option>
+                                    <option value="high">High (>0.70)</option>
+                                    <option value="mid">Mid (0.50 - 0.70)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="candidates-scroll-area" id="list-scroll-container">
+                        <!-- Loaded dynamically -->
+                        <div class="loading-state">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i>
+                            <p>Loading candidate indices...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Candidate Dossier Detail View (Right) -->
+                <section class="dossier-detail-pane" id="dossier-container">
+                    <div class="empty-dossier-state">
+                        <i class="fa-solid fa-passport"></i>
+                        <h3>Dossier Viewer</h3>
+                        <p>Select a candidate from the left list to load their validated profile, scoring breakdown, and recruiter notes.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data & Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
